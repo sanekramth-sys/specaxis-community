@@ -1,5 +1,14 @@
 # SpecAxis · TOR Compare Community
 
+> [!CAUTION]
+> **Known issue — Free Beta v2.4 (25 December 2026):** After editing a value, evidence/source, or TOR rule, a previously accepted OK status may remain on comparison/report views even when the new suggestion is FAIL. For example, changing 123 W to 60 W against a 100 W minimum reproduced this issue with synthetic data. **For evaluation with synthetic data only. Do not rely on OK/FAIL or exported reports for customer submissions, procurement, or compliance decisions; recheck official documents independently.** A corrected version is being tested; downloads remain available for testing.
+>
+> **คำเตือนสำคัญ:** หลังแก้ค่า แหล่งหลักฐาน หรือเกณฑ์ TOR สถานะ OK เดิมอาจค้างแม้ผลแนะนำใหม่เป็น FAIL (ทดสอบ 123W→60W เมื่อเกณฑ์ขั้นต่ำ 100W) ให้ใช้ข้อมูลสมมติเพื่อทดลองเท่านั้น ห้ามนำสถานะหรือรายงานไปใช้ตัดสินใจจัดซื้อ ส่งลูกค้า หรือรับรอง TOR โดยไม่ตรวจสอบเอกสารทางการเอง รุ่นแก้ไขกำลังทดสอบ
+>
+> **重要提示：** 编辑数值、证据来源或 TOR 规则后，先前的 OK 状态可能仍显示，即使新建议为 FAIL。仅使用模拟数据评估；不得依赖状态或报告进行采购、客户提交或合规判断。请独立核对官方资料。修复版本正在测试中。
+>
+> **महत्वपूर्ण चेतावनी:** मान, साक्ष्य स्रोत या TOR नियम बदलने के बाद पहले का OK परिणाम बना रह सकता है, भले नया सुझाव FAIL हो। केवल काल्पनिक डेटा से परीक्षण करें। खरीद, ग्राहक रिपोर्ट या अनुपालन निर्णय के लिए परिणाम पर निर्भर न करें; आधिकारिक दस्तावेज़ स्वतंत्र रूप से जाँचें। सुधार का परीक्षण जारी है।
+
 [Try the Free Beta](https://sites.google.com/view/specaxis-demo-hub) · [User guide — 4 languages](https://docs.google.com/document/d/1geRkLQ9m7s2jcNypqo3qxot6gT9YZc7RDoCwQOaugiE/view) · [Anonymous feedback](https://docs.google.com/forms/d/e/1FAIpQLSclzSgcv4sac0lIoQgwZMb4F3C5l-E6Njus9-3kBd3a7n_hVg/viewform)
 
 ## English
