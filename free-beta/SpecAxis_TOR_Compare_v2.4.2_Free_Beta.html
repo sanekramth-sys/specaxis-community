@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F2942">
+  <title>SpecAxis TOR Compare v2.4.2 (Free Beta)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%230F2942'/%3E%3Cpath d='M14 17l3 3 5-6' fill='none' stroke='%2312B76A' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg: #F2F5F9;
+  --surface: #FFFFFF;
+  --subtle: #F7F9FC;
+  --border: #D5DFEB;
+  --ink: #0F2238;
+  --ink-2: #3A4D63;
+  --muted: #5C6E84;
+  --navy: #0F2942;
+  --blue: #1B5EA8;
+  --blue-soft: #EAF2FB;
+  --ok-ink: #0C6B43;
+  --ok-bg: #E7F7EF;
+  --ok-border: #8CD6B4;
+  --fail-ink: #B42318;
+  --fail-bg: #FEECEB;
+  --fail-border: #F5A9A4;
+  --unv-ink: #8A5100;
+  --unv-bg: #FEF5E4;
+  --unv-border: #EAC27A;
+  --font: system-ui, "Noto Sans Thai", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-scale: 1;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: calc(15px * var(--font-scale)); }
+body { margin: 0; font-family: var(--font); line-height: 1.5; color: var(--ink); background: var(--bg); min-height: 100vh; display: flex; flex-direction: column; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2.5px solid var(--blue); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--navy); color: #fff; padding: 0.5rem 0.9rem; z-index: 200; text-decoration: none; font-weight: 700; }
+.skip-link:focus { left: 0; }
+
+.topbar { background: var(--navy); color: #fff; padding: 0.7rem 1rem; }
+.topbar-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem 1rem; }
+.brand h1 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.brand-sub { font-size: 0.76rem; color: #CBD9E8; }
+.topbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.font-controls { display: inline-flex; border: 1px solid rgba(255,255,255,0.35); border-radius: 6px; overflow: hidden; }
+.font-btn { background: transparent; color: #fff; border: none; padding: 0.28rem 0.5rem; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+.font-btn:hover, .font-btn[aria-pressed="true"] { background: rgba(255,255,255,0.22); }
+#lang-select { background: #fff; color: var(--ink); border: 1px solid #9FB3C8; border-radius: 6px; padding: 0.28rem 0.5rem; font-size: 0.82rem; }
+.tier-pill { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+.pwa-pill { font-size: 0.73rem; color: #D7ECFF; background: rgba(255,255,255,0.12); padding: 0.22rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+
+.step-nav { background: #fff; border-bottom: 1px solid var(--border); }
+.step-nav-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.nav-btn { appearance: none; background: transparent; border: none; border-bottom: 3px solid transparent; padding: 0.65rem 0.35rem; font-size: 0.82rem; font-weight: 600; color: var(--muted); cursor: pointer; text-align: center; overflow-wrap: anywhere; }
+.nav-btn:hover { background: var(--subtle); color: var(--navy); }
+.nav-btn.active { color: var(--blue); border-bottom-color: var(--blue); background: var(--blue-soft); }
+
+.notice-bar { background: #FFF8E6; color: #663C00; border-bottom: 1px solid #E5B85C; padding: 0.45rem 1rem; font-size: 0.8rem; }
+.notice-inner { max-width: 1280px; margin: 0 auto; }
+
+.container { max-width: 1280px; width: 100%; margin: 0 auto; padding: 0.9rem; flex: 1; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.95rem 1rem; margin-bottom: 0.9rem; }
+.card h2 { margin: 0 0 0.6rem; font-size: 1.05rem; color: var(--navy); }
+.card h3 { margin: 0 0 0.45rem; font-size: 0.92rem; color: var(--navy); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+.field { display: flex; flex-direction: column; gap: 0.22rem; margin-bottom: 0.6rem; }
+.field label { font-size: 0.82rem; font-weight: 600; color: var(--ink-2); }
+.input, .textarea, .select { width: 100%; border: 1px solid #BFCBD9; border-radius: 6px; padding: 0.46rem 0.65rem; background: #fff; font-size: 0.88rem; }
+.textarea { min-height: 5.5rem; resize: vertical; }
+.row-gap { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.45rem 0.8rem; border-radius: 6px; border: 1px solid transparent; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-align: center; }
+.btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+.btn-primary:hover { background: #144A85; }
+.btn-secondary { background: #fff; color: var(--ink); border-color: #BFCBD9; }
+.btn-secondary:hover { background: var(--subtle); }
+.btn-danger { background: #C92A2A; color: #fff; border-color: #C92A2A; }
+.btn-sm { padding: 0.34rem 0.62rem; font-size: 0.78rem; }
+.btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+.sum-card { background: var(--subtle); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; text-align: center; }
+.sum-name { font-size: 0.82rem; font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
+.sum-nums { font-family: ui-monospace, monospace; font-size: 1rem; font-weight: 700; margin-top: 0.15rem; }
+.sum-miss { font-size: 0.75rem; color: var(--unv-ink); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; font-size: 0.76rem; color: var(--ink-2); background: var(--subtle); border: 1px solid var(--border); border-radius: 6px; padding: 0.45rem 0.65rem; margin: 0.6rem 0; }
+.badge { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.75rem; font-weight: 700; padding: 0.18rem 0.48rem; border-radius: 5px; border: 1px solid transparent; white-space: nowrap; flex-shrink: 0; }
+.badge-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-border); }
+.badge-fail { background: var(--fail-bg); color: var(--fail-ink); border-color: var(--fail-border); }
+.badge-unv { background: var(--unv-bg); color: var(--unv-ink); border-color: var(--unv-border); }
+
+.crit-card { border: 1px solid var(--border); border-radius: 8px; background: #fff; margin-bottom: 0.75rem; overflow: hidden; }
+.crit-head { background: var(--subtle); border-bottom: 1px solid var(--border); padding: 0.55rem 0.75rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem; align-items: center; }
+.crit-title { font-weight: 700; font-size: 0.9rem; color: var(--navy); overflow-wrap: anywhere; }
+.crit-models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.model-cell { padding: 0.6rem 0.7rem; border-right: 1px solid #EEF2F7; cursor: pointer; display: flex; flex-direction: column; gap: 0.25rem; align-items: flex-start; }
+.model-cell:last-child { border-right: none; }
+.model-cell:hover { background: #F4F8FD; }
+.model-lbl { font-size: 0.76rem; font-weight: 700; color: var(--navy); }
+.model-val { font-size: 0.8rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.model-src { font-size: 0.73rem; color: var(--muted); overflow-wrap: anywhere; }
+
+.preview-item { display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.42rem 0; border-bottom: 1px solid #EEF2F7; font-size: 0.85rem; }
+.preview-item:last-child { border-bottom: none; }
+.table-scroll { overflow-x: auto; }
+.report-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 0.45rem; }
+.report-table th, .report-table td { border: 1px solid #C5D0DF; padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.report-table th { background: #EEF3F9; color: var(--navy); }
+.disclaimer { background: #F6F8FB; border-left: 4px solid var(--navy); border: 1px solid #CFD9E6; padding: 0.55rem 0.75rem; font-size: 0.8rem; color: var(--ink-2); margin: 0.5rem 0; border-radius: 4px; }
+.audit-list { margin: 0.3rem 0 0; padding-left: 1.1rem; font-size: 0.76rem; color: var(--ink-2); }
+
+.modal-bg { position: fixed; inset: 0; background: rgba(15,34,56,0.52); display: flex; align-items: center; justify-content: center; z-index: 120; padding: 0.75rem; }
+.drawer, .dialog-box { background: #fff; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 1rem; border: 1px solid var(--border); }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; }
+.sug-box { background: var(--subtle); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; margin: 0.55rem 0; font-size: 0.82rem; }
+.toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 0.55rem 1rem; border-radius: 8px; font-size: 0.84rem; z-index: 180; max-width: 92vw; text-align: center; }
+.toast.is-err { background: var(--fail-ink); }
+.toast.is-ok { background: var(--ok-ink); }
+.footer { border-top: 1px solid var(--border); background: #fff; padding: 0.6rem 1rem; font-size: 0.75rem; color: var(--muted); text-align: center; }
+
+@media (max-width: 768px) {
+  .grid-2, .crit-models { grid-template-columns: 1fr; }
+  .model-cell { border-right: none; border-bottom: 1px solid #EEF2F7; }
+  .model-cell:last-child { border-bottom: none; }
+}
+@media (max-width: 480px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .nav-btn { font-size: 0.72rem; padding: 0.55rem 0.2rem; }
+  .container { padding: 0.6rem; }
+  .card { padding: 0.75rem; }
+  .modal-bg { align-items: flex-end; padding: 0; }
+  .drawer { border-radius: 14px 14px 0 0; }
+}
+@media print {
+  .no-print, .topbar, .step-nav, .notice-bar, .footer, .toast, .modal-bg { display: none !important; }
+  .container { padding: 0; max-width: none; }
+  .card { border: none; padding: 0; margin: 0; }
+  .badge, .report-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar no-print" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>SpecAxis TOR Compare v2.4.2</h1>
+        <div class="brand-sub" id="brand-sub">Web-first / PWA • Offline-first • Local-only</div>
+      </div>
+      <div class="topbar-controls">
+        <span id="pwa-status" class="pwa-pill" role="status" aria-live="polite">Web Fallback</span>
+        <div class="font-controls" role="group" aria-label="Font size">
+          <button type="button" class="font-btn" data-fscale="0.9" aria-pressed="false" title="Smaller text">A-</button>
+          <button type="button" class="font-btn" data-fscale="1" aria-pressed="true" title="Default text">A</button>
+          <button type="button" class="font-btn" data-fscale="1.15" aria-pressed="false" title="Larger text">A+</button>
+        </div>
+        <button type="button" id="btn-tier" class="tier-pill">FREE (Provisional)</button>
+        <label class="sr-only" for="lang-select">Language</label>
+        <select id="lang-select" aria-label="Language">
+          <option value="th">ไทย</option>
+          <option value="en">English</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="hi-IN">हिन्दी</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <nav class="step-nav no-print" role="tablist" aria-label="Workflow steps">
+    <div class="step-nav-inner">
+      <button type="button" class="nav-btn active" id="nav-setup" data-step="setup" role="tab" aria-selected="true"></button>
+      <button type="button" class="nav-btn" id="nav-parse" data-step="parse" role="tab" aria-selected="false"></button>
+      <button type="button" class="nav-btn" id="nav-compare" data-step="compare" role="tab" aria-selected="false"></button>
+      <button type="button" class="nav-btn" id="nav-report" data-step="report" role="tab" aria-selected="false"></button>
+      <button type="button" class="nav-btn" id="nav-help" data-step="help" role="tab" aria-selected="false"></button>
+    </div>
+  </nav>
+
+  <div class="notice-bar no-print"><div class="notice-inner" id="notice-bar"></div></div>
+
+  <main id="main-content" class="container">
+    <section id="step-setup" role="tabpanel" aria-labelledby="nav-setup"></section>
+    <section id="step-parse" role="tabpanel" aria-labelledby="nav-parse" hidden></section>
+    <section id="step-compare" role="tabpanel" aria-labelledby="nav-compare" hidden></section>
+    <section id="step-report" role="tabpanel" aria-labelledby="nav-report" hidden></section>
+    <section id="step-help" role="tabpanel" aria-labelledby="nav-help" hidden></section>
+  </main>
+
+  <footer class="footer no-print" id="app-footer">SpecAxis TOR Compare v2.4.2 (Free Beta) • Offline-first Local Only • Safety Hotfix from v2.4.1</footer>
+
+  <div id="drawer-bg" class="modal-bg no-print" hidden>
+    <div id="evidence-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title"></div>
+  </div>
+  <div id="modal-bg" class="modal-bg no-print" hidden>
+    <div id="modal-box" class="dialog-box" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+  </div>
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+  <input type="file" id="hidden-file-input" accept=".json,application/json" style="display:none">
+
+  <script>window.__SPECAXIS_STANDALONE__ = true;</script>
+  <script>
+/* Reused verbatim from verified SpecAxis_TOR_Compare_v2.3.2.html (SHA-256: 3f12817d33dd1e1ace05ab3d45f90860c5b2017968282eeb907efb79f265103a) */
+
+/* === SpecAxis v2.1 Suggestion Engine Module === */
+/* SpecAxis TOR Compare v2.1 - Deterministic Suggestion Engine
+ * Pure, dependency-free, browser + Node compatible vanilla JS.
+ * NEVER mutates inputs, NEVER manufactures evidence, NEVER outputs HTML.
+ */
+(function (root) {
+  'use strict';
+
+  var RULE_TYPES = Object.freeze(['none', 'num_min', 'num_max', 'exact_text', 'yes_no']);
+  var MODEL_KEYS = Object.freeze(['A', 'B', 'C']);
+
+  var AMBIGUOUS_TEXT_TOKENS = Object.freeze([
+    '?', '-', '—', '–', 'n/a', 'na', 'tbd', 'tbc', 'pending', 'unknown', 'unclear',
+    'maybe', 'partial', 'uncertain',
+    'ไม่ระบุ', 'รอเอกสาร', 'รอตรวจสอบ', 'ไม่ทราบ', 'ตามตกลง',
+    'อาจจะ', 'บางส่วน', 'ไม่แน่นอน', 'รอผล', 'รอคำตอบ',
+    '待定', '待确认', '未知', '不确定', '部分', '可能', '不适用', '未注明', '未提供', '暂无',
+    'उपलब्ध नहीं', 'लंबित', 'अनिश्चित', 'अज्ञात', 'शायद', 'आंशिक', 'स्पष्ट नहीं', 'पुष्टि लंबित', 'निर्दिष्ट नहीं'
+  ]);
+
+  var YES_TOKENS = Object.freeze([
+    'yes', 'true', 'y', 'supported',
+    'ใช่', 'รองรับ', 'มี', 'ได้',
+    '是', '支持',
+    'हाँ', 'हां', 'समर्थित'
+  ]);
+
+  var NO_TOKENS = Object.freeze([
+    'no', 'false', 'n', 'not supported', 'unsupported',
+    'ไม่ใช่', 'ไม่รองรับ', 'ไม่มี', 'ไม่ได้',
+    '否', '不支持',
+    'नहीं', 'असमर्थित'
+  ]);
+
+  var STRICT_DECIMAL_RE = /^[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/;
+  var NUM_PREFIX_RE = /^([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(.*)$/;
+  var SCI_NOTATION_TAIL_RE = /^[eE][+-]?\d/;
+  var INVALID_UNIT_START_RE = /^[\d.,+\-*/=<>~!?@#&()[\]{}:;"'\\|]/;
+  var INVALID_UNIT_CHARS_RE = /[/\\,;:=<>~!?@#&()[\]{}|]/;
+
+  var AMBIGUOUS_MAP = createLookupMap(AMBIGUOUS_TEXT_TOKENS);
+  var YES_MAP = createLookupMap(YES_TOKENS);
+  var NO_MAP = createLookupMap(NO_TOKENS);
+
+  function createLookupMap(list) {
+    var map = Object.create(null);
+    for (var i = 0; i < list.length; i += 1) {
+      map[list[i]] = true;
+    }
+    return map;
+  }
+
+  function isPlainObject(val) {
+    return val !== null && typeof val === 'object' && !Array.isArray(val);
+  }
+
+  function safeTrim(val) {
+    if (val === undefined || val === null) {
+      return '';
+    }
+    if (typeof val === 'string') {
+      return val.trim();
+    }
+    if (typeof val === 'number' || typeof val === 'boolean') {
+      return String(val).trim();
+    }
+    return '';
+  }
+
+  function collapseWhitespace(val) {
+    return safeTrim(val).replace(/\s+/g, ' ');
+  }
+
+  function emptyRule() {
+    return {
+      type: 'none',
+      target: '',
+      unit: '',
+      expectedText: '',
+      expectedBool: null
+    };
+  }
+
+  function parseStrictDecimal(raw) {
+    var str;
+    if (typeof raw === 'number') {
+      if (!isFinite(raw)) {
+        return { ok: false, value: NaN, normalized: '' };
+      }
+      str = String(raw);
+      if (/[eE]/.test(str)) {
+        return { ok: false, value: NaN, normalized: '' };
+      }
+    } else if (typeof raw === 'string') {
+      str = raw.trim();
+    } else {
+      return { ok: false, value: NaN, normalized: '' };
+    }
+
+    if (!str || !STRICT_DECIMAL_RE.test(str)) {
+      return { ok: false, value: NaN, normalized: '' };
+    }
+
+    var num = Number(str.replace(/,/g, ''));
+    if (!isFinite(num)) {
+      return { ok: false, value: NaN, normalized: '' };
+    }
+    if (num === 0) {
+      num = 0;
+    }
+    return { ok: true, value: num, normalized: str };
+  }
+
+  function parseNumberWithUnit(raw) {
+    if (typeof raw !== 'string' && typeof raw !== 'number') {
+      return { ok: false, value: NaN, unit: '', rawText: '' };
+    }
+
+    var str;
+    if (typeof raw === 'number') {
+      if (!isFinite(raw)) {
+        return { ok: false, value: NaN, unit: '', rawText: String(raw) };
+      }
+      str = String(raw);
+      if (/[eE]/.test(str)) {
+        return { ok: false, value: NaN, unit: '', rawText: str };
+      }
+    } else {
+      str = raw.trim();
+    }
+
+    if (!str) {
+      return { ok: false, value: NaN, unit: '', rawText: '' };
+    }
+
+    var match = NUM_PREFIX_RE.exec(str);
+    if (!match) {
+      return { ok: false, value: NaN, unit: '', rawText: str };
+    }
+
+    var numPart = match[1];
+    var rest = match[2];
+    var num = Number(numPart.replace(/,/g, ''));
+    if (!isFinite(num)) {
+      return { ok: false, value: NaN, unit: '', rawText: str };
+    }
+    if (num === 0) {
+      num = 0;
+    }
+
+    if (rest === '') {
+      return { ok: true, value: num, unit: '', rawText: str };
+    }
+
+    var unit = rest.trim();
+    if (!unit) {
+      return { ok: true, value: num, unit: '', rawText: str };
+    }
+
+    if (unit.length > 32) {
+      return { ok: false, value: NaN, unit: '', rawText: str };
+    }
+    if (SCI_NOTATION_TAIL_RE.test(unit)) {
+      return { ok: false, value: NaN, unit: '', rawText: str };
+    }
+    if (/\s/.test(unit)) {
+      return { ok: false, value: NaN, unit: '', rawText: str };
+    }
+    if (INVALID_UNIT_START_RE.test(unit) || INVALID_UNIT_CHARS_RE.test(unit)) {
+      return { ok: false, value: NaN, unit: '', rawText: str };
+    }
+
+    return { ok: true, value: num, unit: unit, rawText: str };
+  }
+
+  function normalizeUnit(unit) {
+    return safeTrim(unit).toLowerCase();
+  }
+
+  function normalizeRule(rawRule) {
+    if (!isPlainObject(rawRule)) {
+      return emptyRule();
+    }
+
+    var type = typeof rawRule.type === 'string' ? rawRule.type.trim() : '';
+    if (RULE_TYPES.indexOf(type) === -1 || type === 'none') {
+      return emptyRule();
+    }
+
+    if (type === 'num_min' || type === 'num_max') {
+      var unit = safeTrim(rawRule.unit);
+      if (rawRule.target === undefined || rawRule.target === null || rawRule.target === '') {
+        return {
+          type: type,
+          target: '',
+          unit: unit,
+          expectedText: '',
+          expectedBool: null
+        };
+      }
+      if (typeof rawRule.target === 'string' && rawRule.target.trim() === '') {
+        return {
+          type: type,
+          target: '',
+          unit: unit,
+          expectedText: '',
+          expectedBool: null
+        };
+      }
+      var parsedTarget = parseStrictDecimal(rawRule.target);
+      if (!parsedTarget.ok) {
+        return emptyRule();
+      }
+      return {
+        type: type,
+        target: parsedTarget.normalized,
+        unit: unit,
+        expectedText: '',
+        expectedBool: null
+      };
+    }
+
+    if (type === 'exact_text') {
+      var expectedText = collapseWhitespace(rawRule.expectedText);
+      return {
+        type: 'exact_text',
+        target: '',
+        unit: '',
+        expectedText: expectedText,
+        expectedBool: null
+      };
+    }
+
+    if (type === 'yes_no') {
+      var expectedBool = typeof rawRule.expectedBool === 'boolean' ? rawRule.expectedBool : null;
+      return {
+        type: 'yes_no',
+        target: '',
+        unit: '',
+        expectedText: '',
+        expectedBool: expectedBool
+      };
+    }
+
+    return emptyRule();
+  }
+
+  function hasActiveRule(normRule) {
+    if (normRule.type === 'none') {
+      return false;
+    }
+    if (normRule.type === 'num_min' || normRule.type === 'num_max') {
+      return normRule.target !== '' && parseStrictDecimal(normRule.target).ok;
+    }
+    if (normRule.type === 'exact_text') {
+      return normRule.expectedText !== '';
+    }
+    if (normRule.type === 'yes_no') {
+      return typeof normRule.expectedBool === 'boolean';
+    }
+    return false;
+  }
+
+  function formatRuleSummaryTh(rule) {
+    var norm = normalizeRule(rule);
+    if (!hasActiveRule(norm)) {
+      return '';
+    }
+    if (norm.type === 'num_min') {
+      return '≥ ' + norm.target + (norm.unit ? ' ' + norm.unit : '');
+    }
+    if (norm.type === 'num_max') {
+      return '≤ ' + norm.target + (norm.unit ? ' ' + norm.unit : '');
+    }
+    if (norm.type === 'exact_text') {
+      return '' + saText(85) + ' "' + norm.expectedText + '"';
+    }
+    if (norm.type === 'yes_no') {
+      return norm.expectedBool
+        ? '' + saText(86) + ''
+        : '' + saText(87) + '';
+    }
+    return '';
+  }
+
+  function buildResult(suggestedStatus, reasonCode, reasonTh, ruleSummary, comparable) {
+    return {
+      suggestedStatus: suggestedStatus,
+      reasonCode: reasonCode,
+      reasonTh: reasonTh,
+      ruleSummary: ruleSummary,
+      comparable: !!comparable
+    };
+  }
+
+  function formatNumWithUnit(numText, unit) {
+    return unit ? numText + ' ' + unit : numText;
+  }
+
+  function evaluateSuggestion(rule, evaluation) {
+    var normRule = normalizeRule(rule);
+    var ruleSummary = formatRuleSummaryTh(normRule);
+
+    // Gate 1: No valid active rule
+    if (!hasActiveRule(normRule)) {
+      return buildResult(
+        'unverified',
+        'no_rule',
+        '' + saText(88) + '',
+        '',
+        false
+      );
+    }
+
+    var ev = isPlainObject(evaluation) ? evaluation : {};
+    var source = safeTrim(ev.source);
+    var rawValue = safeTrim(ev.value);
+
+    // Gate 2: Missing evidence source / page
+    if (!source) {
+      return buildResult(
+        'unverified',
+        'missing_source',
+        '' + saText(89) + '',
+        ruleSummary,
+        false
+      );
+    }
+
+    // Gate 3: Missing observed value
+    if (!rawValue) {
+      return buildResult(
+        'unverified',
+        'missing_value',
+        '' + saText(90) + '',
+        ruleSummary,
+        false
+      );
+    }
+
+    // Gate 4: Numeric min/max rules
+    if (normRule.type === 'num_min' || normRule.type === 'num_max') {
+      var targetParsed = parseStrictDecimal(normRule.target);
+      var obsParsed = parseNumberWithUnit(rawValue);
+
+      if (!obsParsed.ok) {
+        return buildResult(
+          'unverified',
+          'invalid_number',
+          '' + saText(91) + ' "' + rawValue + '"',
+          ruleSummary,
+          false
+        );
+      }
+
+      var ruleUnitNorm = normalizeUnit(normRule.unit);
+      var obsUnitNorm = normalizeUnit(obsParsed.unit);
+
+      if (ruleUnitNorm && !obsUnitNorm) {
+        return buildResult(
+          'unverified',
+          'missing_unit',
+          '' + saText(92) + ' "' + normRule.unit + '")',
+          ruleSummary,
+          false
+        );
+      }
+
+      if (ruleUnitNorm !== obsUnitNorm) {
+        if (!ruleUnitNorm && obsUnitNorm) {
+          return buildResult(
+            'unverified',
+            'unit_mismatch',
+            '' + saText(93) + ' "' + obsParsed.unit + '" ' + saText(94) + '',
+            ruleSummary,
+            false
+          );
+        }
+        return buildResult(
+          'unverified',
+          'unit_mismatch',
+          '' + saText(95) + ' "' + obsParsed.unit + '" ' + saText(96) + ' "' + normRule.unit + '"' + saText(97) + '',
+          ruleSummary,
+          false
+        );
+      }
+
+      var obsLabel = formatNumWithUnit(String(obsParsed.value), obsParsed.unit);
+      var targetLabel = formatNumWithUnit(normRule.target, normRule.unit);
+
+      if (normRule.type === 'num_min') {
+        if (obsParsed.value >= targetParsed.value) {
+          return buildResult(
+            'pass',
+            'meets_min',
+            '' + saText(98) + '' + obsLabel + ' ≥ ' + targetLabel + ')',
+            ruleSummary,
+            true
+          );
+        }
+        return buildResult(
+          'fail',
+          'below_min',
+          '' + saText(99) + '' + obsLabel + ' < ' + targetLabel + ')',
+          ruleSummary,
+          true
+        );
+      }
+
+      if (obsParsed.value <= targetParsed.value) {
+        return buildResult(
+          'pass',
+          'meets_max',
+          '' + saText(100) + '' + obsLabel + ' ≤ ' + targetLabel + ')',
+          ruleSummary,
+          true
+        );
+      }
+      return buildResult(
+        'fail',
+        'above_max',
+        '' + saText(101) + '' + obsLabel + ' > ' + targetLabel + ')',
+        ruleSummary,
+        true
+      );
+    }
+
+    // Gate 5: Exact text match (case-insensitive, trimmed, collapsed internal whitespace)
+    if (normRule.type === 'exact_text') {
+      var obsCollapsed = collapseWhitespace(rawValue);
+      var obsFolded = obsCollapsed.toLowerCase();
+
+      if (AMBIGUOUS_MAP[obsFolded]) {
+        return buildResult(
+          'unverified',
+          'ambiguous_value',
+          '' + saText(102) + '"' + rawValue + '")',
+          ruleSummary,
+          false
+        );
+      }
+
+      var expectedCollapsed = collapseWhitespace(normRule.expectedText);
+      var expectedFolded = expectedCollapsed.toLowerCase();
+
+      if (obsFolded === expectedFolded) {
+        return buildResult(
+          'pass',
+          'exact_match',
+          '' + saText(103) + '"' + expectedCollapsed + '"' + saText(104) + '',
+          ruleSummary,
+          true
+        );
+      }
+      return buildResult(
+        'fail',
+        'exact_mismatch',
+        '' + saText(105) + ' "' + obsCollapsed + '" ' + saText(106) + ' "' + expectedCollapsed + '"' + saText(107) + '',
+        ruleSummary,
+        true
+      );
+    }
+
+    // Gate 6: Yes/No explicit token matching
+    if (normRule.type === 'yes_no') {
+      var token = collapseWhitespace(rawValue).toLowerCase();
+      var obsBool = null;
+      if (YES_MAP[token]) {
+        obsBool = true;
+      } else if (NO_MAP[token]) {
+        obsBool = false;
+      }
+
+      if (obsBool === null) {
+        return buildResult(
+          'unverified',
+          'ambiguous_boolean',
+          '' + saText(108) + '"' + rawValue + '")',
+          ruleSummary,
+          false
+        );
+      }
+
+      var expectedTextTh = normRule.expectedBool ? '' + saText(109) + '' : '' + saText(110) + '';
+      var obsTextTh = obsBool ? '' + saText(109) + '' : '' + saText(110) + '';
+
+      if (obsBool === normRule.expectedBool) {
+        return buildResult(
+          'pass',
+          'boolean_match',
+          '' + saText(111) + ' "' + rawValue + '" = ' + obsTextTh + ')',
+          ruleSummary,
+          true
+        );
+      }
+      return buildResult(
+        'fail',
+        'boolean_mismatch',
+        '' + saText(112) + ' "' + rawValue + '" = ' + obsTextTh + ' ' + saText(113) + ' ' + expectedTextTh + ')',
+        ruleSummary,
+        true
+      );
+    }
+
+    return buildResult(
+      'unverified',
+      'no_rule',
+      '' + saText(88) + '',
+      '',
+      false
+    );
+  }
+
+  function computeAllSuggestions(criteria) {
+    var out = {};
+    if (!Array.isArray(criteria)) {
+      return out;
+    }
+    for (var i = 0; i < criteria.length; i += 1) {
+      var crit = criteria[i];
+      if (!isPlainObject(crit) || typeof crit.id !== 'string' || !crit.id) {
+        continue;
+      }
+      var evals = isPlainObject(crit.evals) ? crit.evals : {};
+      var rowResult = {};
+      for (var m = 0; m < MODEL_KEYS.length; m += 1) {
+        var key = MODEL_KEYS[m];
+        rowResult[key] = evaluateSuggestion(crit.rule, evals[key]);
+      }
+      out[crit.id] = rowResult;
+    }
+    return out;
+  }
+
+  var api = {
+    RULE_TYPES: RULE_TYPES,
+    normalizeRule: normalizeRule,
+    formatRuleSummaryTh: formatRuleSummaryTh,
+    evaluateSuggestion: evaluateSuggestion,
+    computeAllSuggestions: computeAllSuggestions
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  }
+  if (typeof window !== 'undefined') {
+    window.SpecAxisSuggest = api;
+  } else if (root && typeof root === 'object' && !root.SpecAxisSuggest) {
+    root.SpecAxisSuggest = api;
+  }
+}(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this)));
+
+  
+</script>
+  <script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'specaxis_pwa_v24_store_v1';
+  const LANG_KEY = 'specaxis_v22_lang';
+  const FONT_KEY = 'specaxis_pwa_v24_fscale';
+  const SCHEMA_APP = 'specaxis-tor-compare-v2';
+  const FREE_MAX_PROJECTS = 1;
+  const FREE_MAX_NEW_CRITERIA = 20;
+  const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
+  const MODEL_KEYS = ['A', 'B', 'C'];
+  const VALID_STATUSES = ['pass', 'fail', 'unverified'];
+  const LANGS = ['th', 'en', 'zh-CN', 'hi-IN'];
+
+  /* Complete 4-locale UI + Error + Help/Manual strings [th, en, zh-CN, hi-IN] */
+  const I18N = {
+    stale_label: ['ยังไม่ยืนยัน (ต้องทบทวนใหม่)', 'Unverified (Stale)', '未核实（已过期）', 'असत्यापित (पुराना)'],
+    stale_warn: [
+      'คำเตือน: มีรายการสถานะเดิม/นำเข้าจากเวอร์ชันเก่าที่ขาดลายนิ้วมือการตัดสินใจที่ตรงกับข้อมูลปัจจุบัน — แสดงเป็น Unverified จนกว่าผู้ตรวจทานจะทบทวนและกดยืนยันใหม่',
+      'Warning: One or more legacy/edited decisions lack a matching decision fingerprint — shown as Unverified until a reviewer re-verifies and confirms explicitly.',
+      '警告：存在旧版导入或已修改但缺少匹配指纹的决策记录 — 在人工重新核对确认前一律显示为未核实。',
+      'चेतावनी: कुछ पुराने या संपादित निर्णयों में मान्य फिंगरप्रिंट नहीं है — पुनः पुष्टि तक इन्हें Unverified दिखाया जाएगा।'
+    ],
+    skip: ['ข้ามไปยังเนื้อหาหลัก', 'Skip to main content', '跳到主要内容', 'मुख्य सामग्री पर जाएँ'],
+    brand_sub: ['Web-first / PWA • ออฟไลน์ 100% • ข้อมูลอยู่เฉพาะในเครื่อง', 'Web-first / PWA • Offline-first • Local-only', 'Web 优先 / PWA • 离线优先 • 仅本地存储', 'Web-प्रथम / PWA • ऑफ़लाइन-प्रथम • केवल स्थानीय'],
+    pwa_ready: ['PWA พร้อมออฟไลน์', 'PWA Offline Ready', 'PWA 离线就绪', 'PWA ऑफ़लाइन तैयार'],
+    pwa_fallback: ['โหมดเว็บ (Fallback)', 'Web Fallback', '网页模式（备用）', 'वेब फॉलबैक'],
+    tier_free: ['FREE (ชั่วคราว)', 'FREE (Provisional)', 'FREE（暂定）', 'FREE (अस्थायी)'],
+    nav_setup: ['1. ตั้งค่า', '1. Setup', '1. 设置', '1. सेटअप'],
+    nav_parse: ['2. แยก TOR', '2. TOR Parse', '2. 解析', '2. पार्स'],
+    nav_compare: ['3. เปรียบเทียบ', '3. Compare', '3. 对比', '3. तुलना'],
+    nav_report: ['4. รายงาน', '4. Report', '4. 报告', '4. रिपोर्ट'],
+    nav_help: ['5. คู่มือ', '5. Help', '5. 帮助', '5. सहायता'],
+    notice: [
+      'ออฟไลน์ • ไม่มีล็อกอิน/โฆษณา/การติดตาม • Free เป็นขีดจำกัดชั่วคราว (Pro ยังไม่เปิดชำระเงิน)',
+      'Offline • No login/ads/tracking • Provisional Free limits (Pro preview only, no billing)',
+      '离线运行 • 无登录/广告/追踪 • 免费版限制为暂定（Pro 仅预览，无计费）',
+      'ऑफ़लाइन • कोई लॉगिन/विज्ञापन/ट्रैकिंग नहीं • Free सीमाएँ अस्थायी (Pro केवल पूर्वावलोकन)'
+    ],
+    hi_note: ['(ภาษาฮินดีรอการตรวจทานโดยเจ้าของภาษา)', '(Hindi pending native review)', '（印地语待母语审校）', '(हिन्दी मूल वक्ता समीक्षा लंबित)'],
+    setup_title: ['ตั้งค่าโครงการและ 3 รุ่นสินค้า', 'Project Setup & 3 Models', '项目设置与三款型号', 'परियोजना सेटअप और 3 मॉडल'],
+    proj_name: ['ชื่อโครงการ', 'Project Name', '项目名称', 'परियोजना का नाम'],
+    proj_ref: ['เลขที่เอกสาร (ไม่บังคับ)', 'Document Ref (optional)', '文档编号（可选）', 'दस्तावेज़ संख्या (वैकल्पिक)'],
+    new_proj: ['+ โครงการใหม่', '+ New Project', '+ 新建项目', '+ नई परियोजना'],
+    load_demo: ['โหลด Demo PoE (10 ข้อ)', 'Load PoE Demo (10 items)', '加载 PoE 演示 (10 项)', 'PoE डेमो लोड करें (10)'],
+    import_json: ['นำเข้า JSON', 'Import JSON', '导入 JSON', 'JSON आयात करें'],
+    export_json: ['ส่งออก JSON', 'Export JSON', '导出 JSON', 'JSON निर्यात करें'],
+    export_csv: ['ส่งออก CSV', 'Export CSV', '导出 CSV', 'CSV निर्यात करें'],
+    print_pdf: ['พิมพ์ / PDF', 'Print / PDF', '打印 / PDF', 'प्रिंट / PDF'],
+    reset_proj: ['ล้างโครงการ', 'Reset Project', '清空项目', 'ड्राफ्ट रीसेट'],
+    models_hdr: ['ชื่อรุ่นสินค้าที่เปรียบเทียบ (3 รุ่น)', '3 Comparison Models', '三款对比型号', '3 तुलनात्मक मॉडल'],
+    parse_title: ['วางและตรวจสอบข้อกำหนด TOR ก่อนเพิ่ม', 'Paste & Preview TOR Before Adding', '粘贴并预览 TOR（确认后再加入）', 'जोड़ने से पहले TOR पेस्ट व पूर्वावलोकन'],
+    parse_hint: ['1 บรรทัด = 1 ข้อกำหนด จากนั้นกดแยกตัวอย่าง', 'One requirement per line, then click Parse Preview', '每行一项需求，点击“生成预览”确认', 'प्रति पंक्ति एक आवश्यकता, फिर पूर्वावलोकन दबाएँ'],
+    parse_btn: ['แยกตัวอย่าง (Preview)', 'Parse Preview', '生成预览', 'पूर्वावलोकन बनाएँ'],
+    confirm_add: ['ยืนยันเพิ่มเข้าตารางเปรียบเทียบ →', 'Confirm & Add to Comparison →', '确认并加入对比 →', 'पुष्टि करें व तुलना में जोड़ें →'],
+    strip_num: ['ตัดเลขลำดับ/ขีดนำหน้า', 'Strip leading numbers/bullets', '去除序号/项目符号', 'अग्रणी क्रमांक हटाएँ'],
+    compare_title: ['เปรียบเทียบ 3 รุ่น (แตะช่องเพื่อเปิดหลักฐาน)', '3-Model Comparison (Click cell for Evidence)', '三型号对比（点击打开证据抽屉）', '3-मॉडल तुलना (साक्ष्य हेतु टैप करें)'],
+    ok_label: ['OK (สอดคล้อง)', 'OK (Compliant)', 'OK（符合）', 'OK (अनुरूप)'],
+    fail_label: ['ไม่ผ่าน (Fail)', 'Fail', '不通过 (Fail)', 'फेल (Fail)'],
+    unv_label: ['ยังไม่ยืนยัน', 'Unverified', '未验证', 'असत्यापित'],
+    needs_ev: ['ยังไม่ยืนยัน / ขาดหลักฐาน', 'Unverified / needs evidence', '未验证 / 缺少证据', 'असत्यापित / साक्ष्य आवश्यक'],
+    missing_lbl: ['ขาดหลักฐาน:', 'Missing evidence:', '缺少证据：', 'अपूर्ण साक्ष्य:'],
+    empty_txt: ['(ว่าง)', '(Empty)', '（空）', '(खाली)'],
+    drawer_title: ['ลิ้นชักหลักฐานและการตรวจสอบ', 'Evidence Drawer & Audit', '证据抽屉与审计', 'साक्ष्य दराज व ऑडिट'],
+    obs_val: ['ค่าที่พบจริง (Observed Value)', 'Observed Value', '实测值 (Value)', 'देखा गया मान (Value)'],
+    obs_src: ['แหล่งอ้างอิง / หน้า (Source)', 'Source / Page', '来源 / 页码 (Source)', 'स्रोत / पृष्ठ (Source)'],
+    obs_notes: ['หมายเหตุ (Notes)', 'Notes', '备注 (Notes)', 'टिप्पणी (Notes)'],
+    rule_hdr: ['กฎแนะนำผล (ไม่แก้สถานะอัตโนมัติ)', 'Suggestion Rule (never auto-applies)', '建议规则（绝不自动应用）', 'सुझाव नियम (स्वतः लागू नहीं)'],
+    accept_sug: ['ยอมรับข้อเสนอ →', 'Accept Suggestion →', '采纳建议 →', 'सुझाव स्वीकार करें →'],
+    override_hdr: ['แก้ไขสถานะด้วยตนเอง (Audit Log)', 'Manual Status Override (Audit Logged)', '人工覆盖状态（记录审计）', 'मैन्युअल बदलाव (ऑडिट सहित)'],
+    override_reason: ['เหตุผล (บังคับเมื่อเปลี่ยนสถานะ)', 'Reason (required on status change)', '原因（修改状态时必填）', 'कारण (स्थिति बदलने पर अनिवार्य)'],
+    save_override: ['บันทึกการแก้ไขสถานะ', 'Save Status Override', '保存状态修改', 'स्थिति सहेजें'],
+    audit_hdr: ['ประวัติการแก้ไข (Audit Log)', 'Audit Log', '审计记录', 'ऑडिट लॉग'],
+    blocked_ok: ['ไม่สามารถตั้งเป็น OK ได้หากขาดค่าที่พบหรือแหล่งอ้างอิง', 'Cannot mark OK without both observed value and source.', '缺少实测值或来源时无法设为 OK。', 'मान और स्रोत के बिना OK नहीं चुना जा सकता।'],
+    need_reason: ['กรุณาระบุเหตุผลการแก้ไขสถานะ', 'Please provide an override reason.', '请填写覆盖原因。', 'कृपया कारण दर्ज करें।'],
+    bad_json: ['ไฟล์ JSON ไม่ถูกต้อง (ปฏิเสธแบบ Atomic ข้อมูลเดิมไม่เสียหาย)', 'Invalid JSON (atomically rejected; existing data preserved)', 'JSON 无效（已原子拒绝，原数据未受影响）', 'अमान्य JSON (अस्वीकृत; मौजूदा डेटा सुरक्षित है)'],
+    imported_ok: ['นำเข้า JSON สำเร็จ', 'JSON imported successfully', 'JSON 导入成功', 'JSON आयात सफल'],
+    exported_ok: ['ส่งออกไฟล์สำเร็จ', 'File exported', '文件已导出', 'फ़ाइल निर्यात हुई'],
+    report_title: ['รายงานเปรียบเทียบฉบับสมบูรณ์', 'Complete Comparison Report', '完整对比报告', 'पूर्ण तुलना रिपोर्ट'],
+    disclaimer: [
+      'ข้อจำกัดความรับผิดชอบ: รายงานนี้เป็นเครื่องมือช่วยตรวจสอบภายในเท่านั้น ไม่ใช่การรับรองจากหน่วยงานราชการหรือการรับรองจัดซื้ออัตโนมัติ ระบบส่งออกครบทุกข้อกำหนดและทุกรุ่นโดยไม่ตัดทอน แม้หลักฐานยังไม่ครบ (ค่าว่างแสดง Empty / สถานะ Unverified ไม่แสดงสีเขียว)',
+      'Disclaimer: Internal review aid only — NOT a government or automatic procurement certification. All rows and filled models are exported without truncation even when evidence is missing (blank fields show Empty; status remains Unverified, never green).',
+      '声明：仅作内部工程审阅辅助，不构成政府或自动采购合规认证。即使缺少证据，所有行和型号均完整导出不截断（空字段显示空，状态保持未验证且不显示绿色）。',
+      'अस्वीकरण: यह केवल आंतरिक समीक्षा उपकरण है, सरकारी या स्वचालित खरीद प्रमाणन नहीं। साक्ष्य गायब होने पर भी सभी पंक्तियाँ व मॉडल बिना काटे निर्यात होते हैं (खाली मान, स्थिति असत्यापित)।'
+    ],
+    pro_title: ['ตัวอย่างฟีเจอร์ Pro (Preview Only)', 'Pro Features Preview (No Billing)', 'Pro 功能预览（无计费）', 'Pro सुविधा पूर्वावलोकन (कोई शुल्क नहीं)'],
+    pro_limit_proj: ['รุ่น Free ชั่วคราวรองรับ 1 โครงการที่ใช้งานอยู่ (ยังเปิดอ่าน/ส่งออกโครงการเดิมได้ครบ)', 'Provisional Free supports 1 active project (existing projects remain readable & exportable).', '暂定免费版支持 1 个活跃项目（已有项目可随时查看与导出）。', 'अस्थायी Free में 1 सक्रिय परियोजना (मौजूदा डेटा हमेशा पढ़ने/निर्यात योग्य)।'],
+    pro_limit_crit: ['รุ่น Free ชั่วคราวจำกัดการเพิ่มข้อกำหนดใหม่ไม่เกิน 20 ข้อ (ข้อมูลเดิมเกิน 20 ข้อไม่ถูกตัดทอน)', 'Provisional Free caps new criteria at 20 (existing projects over 20 are never truncated).', '暂定免费版限制新增需求 20 项（已有超过 20 项数据绝不截断）。', 'अस्थायी Free सीमा 20 नई आवश्यकताएँ (मौजूदा 20+ डेटा कभी काटा नहीं जाएगा)।'],
+    pro_note: ['ยังไม่มีการเปิดใช้การชำระเงินหรือ Subscription ในรุ่นนี้ (flag ฝั่ง client ไม่ใช่ระบบ billing ที่ปลอดภัย)', 'Billing & subscriptions are NOT active in this preview (client-side flags are not secure billing).', '本预览未启用计费或订阅（客户端标记并非安全计费系统）。', 'इस पूर्वावलोकन में कोई भुगतान या सदस्यता सक्रिय नहीं है।'],
+    help_title: ['คู่มือการใช้งานย่อและมาตรฐานการตรวจสอบ', 'Quick-Start Manual & Verification Guide', '快速使用手册与核验指南', 'त्वरित उपयोग मैनुअल व सत्यापन मार्गदर्शिका'],
+    close: ['ปิด', 'Close', '关闭', 'बंद करें'],
+    cancel: ['ยกเลิก', 'Cancel', '取消', 'रद्द करें'],
+    confirm: ['ยืนยัน', 'Confirm', '确认', 'पुष्टि करें']
+  };
+
+  /* Fallback saText strings for verbatim v2.3.2 engine.js */
+  const ENGINE_TEXT = {
+    85: 'Exact:', 86: 'Required: Yes', 87: 'Required: No', 88: 'Complete rule first',
+    89: 'Missing source/page', 90: 'Missing value', 91: 'Expected single number:',
+    92: 'Missing unit (expected', 93: 'Unit mismatch (found', 94: 'but rule has no unit)',
+    95: 'Unit mismatch (found', 96: 'but expected', 97: ') — no conversion',
+    98: 'Meets min (', 99: 'Below min (', 100: 'Within max (', 101: 'Above max (',
+    102: 'Ambiguous (', 103: 'Matches (', 104: ')', 105: 'Mismatch (found',
+    106: 'expected', 107: ')', 108: 'Unclear Yes/No (', 109: 'Yes', 110: 'No',
+    111: 'Matches (', 112: 'Mismatch (', 113: 'expected', 120: 'OK', 121: 'Fail', 122: 'Unverified'
+  };
+  window.saText = function (id) { return ENGINE_TEXT[id] != null ? ENGINE_TEXT[id] : String(id); };
+
+  let lang = 'th', fscale = 1, activeStep = 'setup', store = null, parsedPreview = [];
+  const t = (k) => (I18N[k] ? I18N[k][Math.max(0, LANGS.indexOf(lang))] : k);
+  const esc = (s) => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const uid = (p) => p + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7);
+  const hasEv = (c) => Boolean(c && typeof c.value === 'string' && c.value.trim() && typeof c.source === 'string' && c.source.trim());
+  const emptyCell = () => ({ status: 'unverified', value: '', source: '', notes: '', decisionFingerprint: '', audit: [] });
+  function computeDecisionFingerprint(p, c, mk, cell) {
+    const model = (p && Array.isArray(p.models) ? p.models.find((m) => m.key === mk) : null) || { key: mk, name: '', sku: '' };
+    const rule = window.SpecAxisSuggest ? window.SpecAxisSuggest.normalizeRule(c && c.rule) : { type: 'none' };
+    return 'dfp_v1:' + JSON.stringify({
+      modelKey: mk,
+      modelName: String(model.name || '').trim(),
+      modelSku: String(model.sku || '').trim(),
+      criterionId: String((c && c.id) || ''),
+      requirement: String((c && c.requirement) || '').trim(),
+      rule,
+      value: String((cell && cell.value) || '').trim(),
+      source: String((cell && cell.source) || '').trim(),
+      notes: String((cell && cell.notes) || '').trim()
+    });
+  }
+  function isDecisionValid(p, c, mk, cell) {
+    if (!cell || (cell.status !== 'pass' && cell.status !== 'fail')) return false;
+    if (cell.status === 'pass' && !hasEv(cell)) return false;
+    return typeof cell.decisionFingerprint === 'string' && cell.decisionFingerprint !== '' && cell.decisionFingerprint === computeDecisionFingerprint(p, c, mk, cell);
+  }
+  function invalidateCellIfStale(p, c, mk, cell, reason) {
+    if (!cell || (cell.status !== 'pass' && cell.status !== 'fail')) return false;
+    if (isDecisionValid(p, c, mk, cell)) return false;
+    const oldStatus = cell.status;
+    cell.status = 'unverified';
+    cell.decisionFingerprint = '';
+    cell.audit = Array.isArray(cell.audit) ? cell.audit : [];
+    cell.audit.push({ at: new Date().toISOString().slice(0,19).replace('T',' '), oldStatus, newStatus: 'unverified', reason: reason || 'Decision invalidated after edit', source: cell.source || '' });
+    return true;
+  }
+  const makeCrit = (req, note, rule) => ({
+    id: uid('c'), requirement: String(req||'').slice(0,500), note: String(note||'').slice(0,300),
+    rule: window.SpecAxisSuggest ? window.SpecAxisSuggest.normalizeRule(rule) : { type: 'none' },
+    evaluations: { A: emptyCell(), B: emptyCell(), C: emptyCell() }
+  });
+  const makeBlank = (name) => ({
+    app: SCHEMA_APP, version: 2, id: uid('p'), isDemo: false, projectName: name||'', projectRef: '',
+    updatedAt: new Date().toISOString(),
+    models: [{key:'A',name:'Model A',sku:''},{key:'B',name:'Model B',sku:''},{key:'C',name:'Model C',sku:''}],
+    criteria: [], reviewer: { name:'', role:'', date: new Date().toISOString().slice(0,10), remarks:'' }
+  });
+  function makeDemo() {
+    const rows = [
+      ['8 PoE+ ports',['pass','8 × 1G PoE+','[Demo] GS-1008P p.2',''],['pass','8 × 100M PoE+','[Demo] SW-8P p.1',''],['pass','8 × 1G PoE+','[Demo] CE-210P p.3','']],
+      ['PoE budget ≥ 100 W',['pass','130 W','[Demo] GS-1008P p.2',''],['fail','65 W','[Demo] SW-8P p.2','Below 100 W'],['pass','120 W','[Demo] CE-210P p.3','']],
+      ['≥ 2 uplinks',['pass','2 × 1G SFP','[Demo] GS-1008P p.2',''],['pass','2 × RJ45','[Demo] SW-8P p.1',''],['pass','2 × 1G SFP','[Demo] CE-210P p.3','']],
+      ['1 Gbps speed',['pass','10/100/1000 Mbps','[Demo] GS-1008P p.3',''],['fail','10/100 Mbps','[Demo] SW-8P p.1','100M only'],['pass','10/100/1000 Mbps','[Demo] CE-210P p.4','']],
+      ['IEEE 802.3at (PoE+)',['pass','802.3at (30W)','[Demo] GS-1008P p.2',''],['pass','802.3at','[Demo] SW-8P p.2',''],['pass','802.3at','[Demo] CE-210P p.3','']],
+      ['VLAN (IEEE 802.1Q)',['pass','256 VLANs','[Demo] GS-1008P p.4',''],['fail','Unmanaged','[Demo] SW-8P p.2','No VLAN'],['pass','128 VLANs','[Demo] CE-210P p.5','']],
+      ['STP / RSTP',['pass','STP/RSTP/MSTP','[Demo] GS-1008P p.4',''],['unverified','Loop Detect only','[Demo] SW-8P p.2','Unclear'],['pass','STP/RSTP','[Demo] CE-210P p.5','']],
+      ['Operating temp 0–40°C',['pass','0–50°C','[Demo] GS-1008P p.5',''],['pass','0–40°C','[Demo] SW-8P p.3',''],['unverified','Indoor use','','Missing datasheet']],
+      ['19-inch Rack Mount',['pass','1U bracket incl.','[Demo] GS-1008P p.5',''],['fail','Desktop only','[Demo] SW-8P p.3','No rack kit'],['pass','1U rack kit','[Demo] CE-210P p.6','']],
+      ['Warranty ≥ 3 years',['pass','5 years','[Demo] Quote p.1',''],['fail','1 year','[Demo] Quote p.1','Below 3 yr'],['unverified','Service center','','No duration']]
+    ];
+    const p = makeBlank('[Demo] 8-port PoE+ Switch Comparison');
+    p.isDemo = true; p.projectRef = 'DEMO-POE-2026';
+    p.models = [{key:'A',name:'Model A — GS-1008P [Demo]',sku:'SIM-GS1008P'},{key:'B',name:'Model B — SW-8P [Demo]',sku:'SIM-SW8P'},{key:'C',name:'Model C — CE-210P [Demo]',sku:'SIM-CE210P'}];
+    p.criteria = rows.map((r,i) => {
+      const c = makeCrit(r[0], '', i === 1 ? { type:'num_min', target:100, unit:'W' } : { type:'none' });
+      c.id = 'demo_c' + (i + 1);
+      MODEL_KEYS.forEach((mk, idx) => {
+        const x = r[idx+1];
+        const cell = { status:x[0], value:x[1], source:x[2], notes:x[3], decisionFingerprint:'', audit:[] };
+        if (cell.status === 'pass' || cell.status === 'fail') {
+          cell.decisionFingerprint = computeDecisionFingerprint(p, c, mk, cell);
+        }
+        c.evaluations[mk] = cell;
+      });
+      return c;
+    });
+    return p;
+  }
+
+  const curProj = () => store.projects.find((x) => x.id === store.activeProjectId) || store.projects[0];
+  function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_e) {} }
+  function load() {
+    try {
+      const l = localStorage.getItem(LANG_KEY); if (LANGS.indexOf(l) !== -1) lang = l;
+      const fs = Number(localStorage.getItem(FONT_KEY)); if (fs >= 0.85 && fs <= 1.3) fscale = fs;
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) { const p = JSON.parse(raw); if (p && Array.isArray(p.projects) && p.projects.length) { store = p; return; } }
+    } catch (_e) {}
+    const d = makeDemo(); store = { version: 1, projects: [d], activeProjectId: d.id }; save();
+  }
+
+  function computeTotals(p) {
+    const out = {};
+    MODEL_KEYS.forEach((mk) => { out[mk] = { pass:0, ok:0, fail:0, unverified:0, stale:0, missingEv:0, total:p.criteria.length }; });
+    p.criteria.forEach((c) => MODEL_KEYS.forEach((mk) => {
+      const cell = c.evaluations[mk], b = out[mk], evOk = hasEv(cell);
+      if (!evOk) b.missingEv++;
+      if (cell.status === 'pass') {
+        if (isDecisionValid(p, c, mk, cell)) { b.pass++; b.ok++; }
+        else { b.unverified++; b.stale++; }
+      } else if (cell.status === 'fail') {
+        if (isDecisionValid(p, c, mk, cell)) b.fail++;
+        else { b.unverified++; b.stale++; }
+      } else {
+        b.unverified++;
+      }
+    }));
+    return out;
+  }
+  function badge(p, c, mk, cell) {
+    if (cell.status === 'pass') {
+      if (!hasEv(cell)) return { cls:'badge-unv', txt:'? '+t('needs_ev') };
+      return isDecisionValid(p, c, mk, cell) ? { cls:'badge-ok', txt:'✓ '+t('ok_label') } : { cls:'badge-unv', txt:'? '+t('stale_label') };
+    }
+    if (cell.status === 'fail') {
+      return isDecisionValid(p, c, mk, cell) ? { cls:'badge-fail', txt:'✕ '+t('fail_label') } : { cls:'badge-unv', txt:'? '+t('stale_label') };
+    }
+    return { cls:'badge-unv', txt:'? '+t('unv_label') };
+  }
+  function toast(msg, err) {
+    const el = document.getElementById('toast'); el.textContent = msg;
+    el.className = 'toast ' + (err ? 'is-err' : 'is-ok'); el.hidden = false;
+    clearTimeout(toast._t); toast._t = setTimeout(() => { el.hidden = true; }, 3200);
+  }
+  function openModal(html) { document.getElementById('modal-box').innerHTML = html; document.getElementById('modal-bg').hidden = false; }
+  function closeModal() { document.getElementById('modal-bg').hidden = true; }
+  function showPro(reason) {
+    openModal(
+      '<h2 id="modal-title">' + esc(t('pro_title')) + '</h2>' +
+      (reason ? '<p style="background:#FEF5E4;color:#8A5100;padding:0.5rem;border-radius:6px;border:1px solid #EAC27A;font-size:0.84rem;">' + esc(reason) + '</p>' : '') +
+      '<p style="font-size:0.84rem;color:#3A4D63;">' + esc(t('pro_note')) + '</p>' +
+      '<ul style="font-size:0.84rem;padding-left:1.2rem;"><li>Unlimited new projects & criteria (Free: 1 / 20)</li><li>Reusable advanced templates & batch import</li><li>Report branding, analytics & bulk exports</li></ul>' +
+      '<div class="row-gap" style="justify-content:flex-end;"><button type="button" class="btn btn-primary" id="m-cl">' + esc(t('close')) + '</button></div>'
+    );
+    document.getElementById('m-cl').onclick = closeModal;
+  }
+
+  /* Strict atomic JSON validation */
+  function validateJsonProject(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok:false, error:'not-object' };
+    if (raw.app !== SCHEMA_APP) return { ok:false, error:'wrong-app' };
+    if (!Array.isArray(raw.models) || raw.models.length !== 3) return { ok:false, error:'models' };
+    if (!Array.isArray(raw.criteria)) return { ok:false, error:'criteria' };
+    const cleanModels = MODEL_KEYS.map((k,i) => {
+      const m = raw.models[i] && typeof raw.models[i]==='object' ? raw.models[i] : {};
+      return { key:k, name:String(m.name||'Model '+k).slice(0,120), sku:String(m.sku||'').slice(0,100) };
+    });
+    const cleanCriteria = [];
+    for (let i=0; i<raw.criteria.length; i++) {
+      const c = raw.criteria[i];
+      if (!c || typeof c !== 'object' || !c.evaluations || typeof c.evaluations !== 'object') return { ok:false, error:'row-'+i };
+      const evs = {};
+      for (const mk of MODEL_KEYS) {
+        const cell = c.evaluations[mk];
+        if (!cell || typeof cell !== 'object' || VALID_STATUSES.indexOf(cell.status)===-1) return { ok:false, error:'status-'+i+'-'+mk };
+        evs[mk] = {
+          status:cell.status,
+          value:typeof cell.value==='string'?cell.value.slice(0,300):'',
+          source:typeof cell.source==='string'?cell.source.slice(0,240):'',
+          notes:typeof cell.notes==='string'?cell.notes.slice(0,400):'',
+          decisionFingerprint:typeof cell.decisionFingerprint==='string'?cell.decisionFingerprint.slice(0,2000):'',
+          audit:Array.isArray(cell.audit)?cell.audit.slice(-50):[]
+        };
+      }
+      cleanCriteria.push({ id:typeof c.id==='string'&&c.id.trim()?c.id.trim().slice(0,60):uid('c'), requirement:typeof c.requirement==='string'?c.requirement.slice(0,500):'', note:typeof c.note==='string'?c.note.slice(0,300):'', rule:window.SpecAxisSuggest?window.SpecAxisSuggest.normalizeRule(c.rule):{type:'none'}, evaluations:evs });
+    }
+    const rev = raw.reviewer && typeof raw.reviewer==='object' ? raw.reviewer : {};
+    return { ok:true, project:{ app:SCHEMA_APP, version:2, id:uid('p'), isDemo:Boolean(raw.isDemo), projectName:typeof raw.projectName==='string'?raw.projectName.slice(0,180):'', projectRef:typeof raw.projectRef==='string'?raw.projectRef.slice(0,120):'', updatedAt:new Date().toISOString(), models:cleanModels, criteria:cleanCriteria, reviewer:{ name:String(rev.name||'').slice(0,120), role:String(rev.role||'').slice(0,120), date:String(rev.date||'').slice(0,40), remarks:String(rev.remarks||'').slice(0,600) } } };
+  }
+
+  function importJsonText(str) {
+    let parsed;
+    try { parsed = JSON.parse(String(str||'')); } catch (_e) { toast(t('bad_json'), true); return { ok:false, error:'syntax' }; }
+    const res = validateJsonProject(parsed);
+    if (!res.ok) { toast(t('bad_json'), true); return res; }
+    store.projects = [res.project]; store.activeProjectId = res.project.id; save(); renderAll();
+    toast(t('imported_ok') + ' (' + res.project.criteria.length + ')', false);
+    return { ok:true, count:res.project.criteria.length };
+  }
+
+  function downloadFile(name, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast(t('exported_ok'), false);
+  }
+  function safeName(p, ext) {
+    return ((p.projectName||'specaxis-tor').replace(/[^a-zA-Z0-9ก-๙\u0900-\u097F一-鿿_-]+/g,'-').slice(0,42)||'specaxis-tor') + '.' + ext;
+  }
+  function exportJson() { const p = curProj(); downloadFile(safeName(p,'json'), JSON.stringify(p, null, 2), 'application/json;charset=utf-8'); }
+  function csvCell(v) { return '"' + String(v==null?'':v).replace(/"/g,'""') + '"'; }
+  function buildCsv(p) {
+    const header = ['#','Requirement'];
+    p.models.forEach((m) => header.push(m.name+' Status', m.name+' Value', m.name+' Source', m.name+' Notes'));
+    const lines = [header.map(csvCell).join(',')];
+    p.criteria.forEach((c, idx) => {
+      const row = [idx+1, c.requirement];
+      MODEL_KEYS.forEach((mk) => {
+        const cell = c.evaluations[mk];
+        let dispStatus = 'unverified';
+        if (cell.status === 'pass') {
+          if (!hasEv(cell)) dispStatus = 'unverified_needs_evidence';
+          else dispStatus = isDecisionValid(p, c, mk, cell) ? 'OK (Compliant)' : 'unverified_stale';
+        } else if (cell.status === 'fail') {
+          dispStatus = isDecisionValid(p, c, mk, cell) ? 'fail' : 'unverified_stale';
+        }
+        row.push(dispStatus, cell.value||'', cell.source||'', cell.notes||'');
+      });
+      lines.push(row.map(csvCell).join(','));
+    });
+    return '\uFEFF' + lines.join('\r\n');
+  }
+  function exportCsv() { const p = curProj(); downloadFile(safeName(p,'csv'), buildCsv(p), 'text/csv;charset=utf-8'); }
+
+  /* Renderers */
+  function renderChrome() {
+    document.documentElement.lang = lang;
+    document.documentElement.style.setProperty('--font-scale', String(fscale));
+    document.querySelector('.skip-link').textContent = t('skip');
+    document.getElementById('brand-sub').textContent = t('brand_sub');
+    document.getElementById('btn-tier').textContent = t('tier_free');
+    document.getElementById('lang-select').value = lang;
+    document.getElementById('notice-bar').textContent = t('notice') + (lang==='hi-IN' ? ' ' + t('hi_note') : '');
+    ['setup','parse','compare','report','help'].forEach((s) => {
+      const b = document.getElementById('nav-'+s), sec = document.getElementById('step-'+s);
+      b.textContent = t('nav_'+s); b.classList.toggle('active', activeStep===s);
+      b.setAttribute('aria-selected', activeStep===s ? 'true' : 'false'); sec.hidden = activeStep!==s;
+    });
+    document.querySelectorAll('.font-btn').forEach((btn) => {
+      btn.setAttribute('aria-pressed', Number(btn.dataset.fscale)===fscale ? 'true' : 'false');
+    });
+  }
+
+  function renderSetup() {
+    const p = curProj();
+    document.getElementById('step-setup').innerHTML =
+      '<div class="card"><h2>' + esc(t('setup_title')) + '</h2>' +
+      '<div class="grid-2"><div class="field"><label for="inp-pn">' + esc(t('proj_name')) + '</label><input id="inp-pn" class="input" value="' + esc(p.projectName) + '"></div>' +
+      '<div class="field"><label for="inp-pr">' + esc(t('proj_ref')) + '</label><input id="inp-pr" class="input" value="' + esc(p.projectRef) + '"></div></div>' +
+      '<div class="row-gap">' +
+      '<button type="button" class="btn btn-primary btn-sm" id="btn-np">' + esc(t('new_proj')) + '</button>' +
+      '<button type="button" class="btn btn-secondary btn-sm" id="btn-demo">' + esc(t('load_demo')) + '</button>' +
+      '<button type="button" class="btn btn-secondary btn-sm" id="btn-imp">' + esc(t('import_json')) + '</button>' +
+      '<button type="button" class="btn btn-secondary btn-sm" id="btn-exp">' + esc(t('export_json')) + '</button>' +
+      '<button type="button" class="btn btn-secondary btn-sm" id="btn-csv">' + esc(t('export_csv')) + '</button>' +
+      '<button type="button" class="btn btn-danger btn-sm" id="btn-rst">' + esc(t('reset_proj')) + '</button></div></div>' +
+      '<div class="card"><h3>' + esc(t('models_hdr')) + '</h3><div class="grid-3">' +
+      p.models.map((m) => '<div class="field"><label for="inp-m-'+m.key+'">Model '+m.key+'</label><input id="inp-m-'+m.key+'" class="input" value="'+esc(m.name)+'"></div>').join('') +
+      '</div></div>';
+    document.getElementById('inp-pn').oninput = (e) => { p.projectName = e.target.value.slice(0,180); save(); renderReport(); };
+    document.getElementById('inp-pr').oninput = (e) => { p.projectRef = e.target.value.slice(0,120); save(); renderReport(); };
+    p.models.forEach((m) => { document.getElementById('inp-m-'+m.key).oninput = (e) => {
+      m.name = e.target.value.slice(0,120);
+      p.criteria.forEach((c) => invalidateCellIfStale(p, c, m.key, c.evaluations[m.key], 'Model metadata changed — invalidated'));
+      save(); renderCompare(); renderReport();
+    }; });
+    document.getElementById('btn-np').onclick = () => { if (store.projects.length >= FREE_MAX_PROJECTS) return showPro(t('pro_limit_proj')); const n = makeBlank(''); store.projects.push(n); store.activeProjectId = n.id; save(); renderAll(); };
+    document.getElementById('btn-demo').onclick = () => { const d = makeDemo(); store.projects = [d]; store.activeProjectId = d.id; save(); renderAll(); toast('Demo loaded (A:10/0/0, B:4/5/1, C:8/0/2)', false); };
+    document.getElementById('btn-imp').onclick = () => { const fi = document.getElementById('hidden-file-input'); fi.value=''; fi.click(); };
+    document.getElementById('btn-exp').onclick = exportJson;
+    document.getElementById('btn-csv').onclick = exportCsv;
+    document.getElementById('btn-rst').onclick = () => {
+      openModal('<h2 id="modal-title">'+esc(t('reset_proj'))+'?</h2><div class="row-gap" style="justify-content:flex-end;margin-top:0.8rem;"><button type="button" class="btn btn-secondary" id="m-c">'+esc(t('cancel'))+'</button><button type="button" class="btn btn-danger" id="m-o">'+esc(t('confirm'))+'</button></div>');
+      document.getElementById('m-c').onclick = closeModal;
+      document.getElementById('m-o').onclick = () => { const bp = makeBlank(''); store.projects=[bp]; store.activeProjectId=bp.id; parsedPreview=[]; save(); closeModal(); renderAll(); };
+    };
+  }
+
+  function renderParse() {
+    const p = curProj();
+    document.getElementById('step-parse').innerHTML =
+      '<div class="card"><h2>' + esc(t('parse_title')) + '</h2>' +
+      '<p style="font-size:0.82rem;color:#5C6E84;margin:0 0 0.45rem;">' + esc(t('parse_hint')) + '</p>' +
+      '<textarea id="inp-paste" class="textarea" placeholder="1. PoE budget >= 100 W&#10;2. 8 PoE+ ports"></textarea>' +
+      '<div class="row-gap" style="justify-content:space-between;margin-top:0.45rem;">' +
+      '<label style="font-size:0.82rem;display:flex;gap:0.35rem;align-items:center;"><input type="checkbox" id="chk-strip" checked> ' + esc(t('strip_num')) + '</label>' +
+      '<button type="button" class="btn btn-primary btn-sm" id="btn-parse">' + esc(t('parse_btn')) + '</button></div></div>' +
+      (parsedPreview.length ? '<div class="card"><h3>Preview ('+parsedPreview.filter(x=>x.checked).length+')</h3>' +
+        parsedPreview.map((it,i) => '<label class="preview-item"><input type="checkbox" data-pi="'+i+'"'+(it.checked?' checked':'')+'><span>'+esc(it.text)+'</span></label>').join('') +
+        '<div class="row-gap" style="margin-top:0.6rem;"><button type="button" class="btn btn-primary" id="btn-cfm-parse">'+esc(t('confirm_add'))+'</button></div></div>' : '');
+    document.getElementById('btn-parse').onclick = () => {
+      const strip = document.getElementById('chk-strip').checked;
+      parsedPreview = document.getElementById('inp-paste').value.split(/\r?\n/).map((l) => {
+        let s = l.trim(); if (strip) s = s.replace(/^(\d+[\.\)\:]|[-•*])\s+/, '').trim(); return s;
+      }).filter(Boolean).map((text) => ({ text, checked:true }));
+      renderParse();
+    };
+    document.querySelectorAll('[data-pi]').forEach((chk) => { chk.onchange = (e) => { parsedPreview[Number(e.target.dataset.pi)].checked = e.target.checked; renderParse(); }; });
+    const cf = document.getElementById('btn-cfm-parse');
+    if (cf) cf.onclick = () => {
+      const chosen = parsedPreview.filter(x=>x.checked);
+      if (!chosen.length) return;
+      if (p.criteria.length + chosen.length > FREE_MAX_NEW_CRITERIA) return showPro(t('pro_limit_crit'));
+      chosen.forEach((it) => p.criteria.push(makeCrit(it.text, '')));
+      parsedPreview = []; save(); activeStep = 'compare'; renderAll();
+    };
+  }
+
+  function renderCompare() {
+    const p = curProj(), tots = computeTotals(p);
+    const totalStale = MODEL_KEYS.reduce((s,mk)=>s+tots[mk].stale, 0);
+    document.getElementById('step-compare').innerHTML =
+      '<div class="card"><div class="row-gap" style="justify-content:space-between;margin-bottom:0.5rem;"><h2 style="margin:0;">'+esc(t('compare_title'))+'</h2>' +
+      '<button type="button" class="btn btn-primary btn-sm" id="btn-to-rep">'+esc(t('nav_report'))+' →</button></div>' +
+      (totalStale > 0 ? '<div style="background:#FEF5E4;color:#663C00;border:1px solid #EAC27A;padding:0.5rem 0.65rem;border-radius:6px;margin-bottom:0.5rem;font-size:0.82rem;" role="alert">⚠ '+esc(t('stale_warn'))+' ('+totalStale+')</div>' : '') +
+      '<div class="grid-3">' + p.models.map((m) => { const b = tots[m.key]; return '<div class="sum-card"><div class="sum-name">'+esc(m.name)+'</div><div class="sum-nums" data-tot="'+m.key+'">'+b.ok+'/'+b.fail+'/'+b.unverified+'</div><div class="sum-miss">'+esc(t('missing_lbl'))+' '+b.missingEv+'</div></div>'; }).join('') + '</div>' +
+      '<div class="legend"><span class="badge badge-ok">✓ '+esc(t('ok_label'))+'</span><span class="badge badge-fail">✕ '+esc(t('fail_label'))+'</span><span class="badge badge-unv">? '+esc(t('needs_ev'))+'</span></div></div>' +
+      (p.criteria.length ? p.criteria.map((c,i) =>
+        '<div class="crit-card"><div class="crit-head"><div class="crit-title">#'+(i+1)+' '+esc(c.requirement||t('empty_txt'))+'</div></div>' +
+        '<div class="crit-models">' + p.models.map((m) => {
+          const cell = c.evaluations[m.key], bi = badge(p, c, m.key, cell);
+          return '<div class="model-cell" role="button" tabindex="0" data-dr="1" data-cid="'+esc(c.id)+'" data-mk="'+m.key+'">' +
+            '<div class="model-lbl">'+esc(m.name)+'</div><span class="badge '+bi.cls+'">'+esc(bi.txt)+'</span>' +
+            '<div class="model-val">'+esc(cell.value||t('empty_txt'))+'</div><div class="model-src">'+esc(cell.source||t('empty_txt'))+'</div></div>';
+        }).join('') + '</div></div>'
+      ).join('') : '<div class="card"><p style="margin:0;color:#5C6E84;">'+esc(t('empty_txt'))+'</p></div>');
+    document.getElementById('btn-to-rep').onclick = () => { activeStep='report'; renderChrome(); renderReport(); };
+    document.querySelectorAll('[data-dr="1"]').forEach((el) => {
+      const open = () => openDrawer(el.dataset.cid, el.dataset.mk);
+      el.onclick = open; el.onkeydown = (e) => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); open(); } };
+    });
+  }
+
+  function openDrawer(cid, mk) {
+    const p = curProj(), c = p.criteria.find(x=>x.id===cid); if (!c) return;
+    const cell = c.evaluations[mk], r = window.SpecAxisSuggest.normalizeRule(c.rule);
+    const sug = r.type==='none' ? null : window.SpecAxisSuggest.evaluateSuggestion(r, cell);
+    document.getElementById('evidence-drawer').innerHTML =
+      '<div class="drawer-head"><h2 id="drawer-title" style="margin:0;font-size:1rem;">'+esc(t('drawer_title'))+' ('+mk+')</h2><button type="button" class="btn btn-secondary btn-sm" id="d-cl">'+esc(t('close'))+'</button></div>' +
+      '<p style="font-weight:700;font-size:0.88rem;margin:0 0 0.5rem;">'+esc(c.requirement)+'</p>' +
+      '<div class="field"><label for="d-val">'+esc(t('obs_val'))+'</label><input id="d-val" class="input" value="'+esc(cell.value)+'"></div>' +
+      '<div class="field"><label for="d-src">'+esc(t('obs_src'))+'</label><input id="d-src" class="input" value="'+esc(cell.source)+'"></div>' +
+      '<div class="field"><label for="d-notes">'+esc(t('obs_notes'))+'</label><input id="d-notes" class="input" value="'+esc(cell.notes)+'"></div>' +
+      '<div class="sug-box"><strong>'+esc(t('rule_hdr'))+'</strong><div class="row-gap" style="margin-top:0.35rem;">' +
+      '<select id="d-rt" class="select" style="flex:1;min-width:110px;">'+['none','num_min','num_max','exact_text','yes_no'].map(rt=>'<option value="'+rt+'"'+(r.type===rt?' selected':'')+'>'+rt+'</option>').join('')+'</select>' +
+      '<input id="d-rtg" class="input" style="width:95px;" placeholder="Target" value="'+esc(r.target||r.expectedText||'')+'">' +
+      '<input id="d-run" class="input" style="width:70px;" placeholder="Unit" value="'+esc(r.unit||'')+'"></div>' +
+      (sug ? '<p style="margin:0.4rem 0;">Suggestion: <strong>'+esc(sug.suggestedStatus.toUpperCase())+'</strong> — '+esc(sug.reasonTh)+'</p><button type="button" class="btn btn-primary btn-sm" id="d-acc">'+esc(t('accept_sug'))+'</button>' : '') + '</div>' +
+      '<div class="card" style="margin:0.5rem 0;"><h3>'+esc(t('override_hdr'))+'</h3>' +
+      '<div class="field"><label for="d-st">Status</label><select id="d-st" class="select"><option value="unverified"'+(cell.status==='unverified'?' selected':'')+'>unverified</option><option value="pass"'+(cell.status==='pass'?' selected':'')+'>pass (OK if value+source)</option><option value="fail"'+(cell.status==='fail'?' selected':'')+'>fail</option></select></div>' +
+      '<div class="field"><label for="d-rsn">'+esc(t('override_reason'))+'</label><input id="d-rsn" class="input"></div>' +
+      '<button type="button" class="btn btn-primary btn-sm" id="d-save">'+esc(t('save_override'))+'</button></div>' +
+      '<h3>'+esc(t('audit_hdr'))+'</h3>' +
+      ((cell.audit&&cell.audit.length)?'<ul class="audit-list">'+cell.audit.slice().reverse().map(a=>'<li>'+esc(a.at)+': <strong>'+esc(a.oldStatus)+' → '+esc(a.newStatus)+'</strong> | '+esc(a.reason)+' ('+esc(a.source||'—')+')</li>').join('')+'</ul>':'<p style="font-size:0.78rem;color:#5C6E84;margin:0;">—</p>');
+    document.getElementById('drawer-bg').hidden = false;
+    const sync = () => {
+      const liveP = curProj(), liveC = liveP && liveP.criteria.find(x => x.id === cid);
+      if (!liveC) return;
+      const liveCell = liveC.evaluations[mk];
+      const prevRuleJson = JSON.stringify(window.SpecAxisSuggest.normalizeRule(liveC.rule));
+      liveCell.value = document.getElementById('d-val').value.slice(0,300);
+      liveCell.source = document.getElementById('d-src').value.slice(0,240);
+      liveCell.notes = document.getElementById('d-notes').value.slice(0,400);
+      const rt = document.getElementById('d-rt').value, tg = document.getElementById('d-rtg').value, un = document.getElementById('d-run').value;
+      liveC.rule = window.SpecAxisSuggest.normalizeRule(rt==='exact_text'?{type:rt,expectedText:tg}:rt==='yes_no'?{type:rt,expectedBool:!(tg.toLowerCase()==='false'||tg.toLowerCase()==='no')}:{type:rt,target:tg,unit:un});
+      const nextRuleJson = JSON.stringify(liveC.rule);
+      if (nextRuleJson !== prevRuleJson) {
+        MODEL_KEYS.forEach((k) => invalidateCellIfStale(liveP, liveC, k, liveC.evaluations[k], 'Rule changed — invalidated'));
+      } else {
+        invalidateCellIfStale(liveP, liveC, mk, liveCell, 'Evidence, value, or notes changed — invalidated');
+      }
+      save();
+    };
+    ['d-val','d-src','d-notes','d-rt','d-rtg','d-run'].forEach(id => { document.getElementById(id).onchange = () => { sync(); openDrawer(cid, mk); renderCompare(); renderReport(); }; });
+    const acc = document.getElementById('d-acc');
+    if (acc && sug) acc.onclick = () => {
+      sync();
+      const liveP = curProj(), liveC = liveP.criteria.find(x => x.id === cid), liveCell = liveC.evaluations[mk];
+      const freshRule = window.SpecAxisSuggest.normalizeRule(liveC.rule);
+      const freshSug = freshRule.type === 'none' ? null : window.SpecAxisSuggest.evaluateSuggestion(freshRule, liveCell);
+      if (!freshSug) return;
+      if (freshSug.suggestedStatus==='pass' && !hasEv(liveCell)) return toast(t('blocked_ok'), true);
+      const old = liveCell.status; liveCell.status = freshSug.suggestedStatus;
+      liveCell.decisionFingerprint = (freshSug.suggestedStatus==='pass' || freshSug.suggestedStatus==='fail') ? computeDecisionFingerprint(liveP, liveC, mk, liveCell) : '';
+      liveCell.audit = liveCell.audit || []; liveCell.audit.push({ at:new Date().toISOString().slice(0,19).replace('T',' '), oldStatus:old, newStatus:freshSug.suggestedStatus, reason:'Accepted suggestion', source:liveCell.source });
+      save(); openDrawer(cid, mk); renderCompare(); renderReport();
+    };
+    document.getElementById('d-save').onclick = () => {
+      sync();
+      const liveP = curProj(), liveC = liveP.criteria.find(x => x.id === cid), liveCell = liveC.evaluations[mk];
+      const next = document.getElementById('d-st').value, rsn = document.getElementById('d-rsn').value.trim();
+      if (next==='pass' && !hasEv(liveCell)) return toast(t('blocked_ok'), true);
+      if (next!==liveCell.status && !rsn) return toast(t('need_reason'), true);
+      if (next!==liveCell.status) {
+        const old = liveCell.status; liveCell.status = next;
+        liveCell.decisionFingerprint = (next==='pass' || next==='fail') ? computeDecisionFingerprint(liveP, liveC, mk, liveCell) : '';
+        liveCell.audit=liveCell.audit||[]; liveCell.audit.push({ at:new Date().toISOString().slice(0,19).replace('T',' '), oldStatus:old, newStatus:next, reason:rsn, source:liveCell.source });
+        save();
+      }
+      document.getElementById('drawer-bg').hidden = true; renderAll();
+    };
+    document.getElementById('d-cl').onclick = () => { sync(); document.getElementById('drawer-bg').hidden = true; renderAll(); };
+  }
+
+  function renderReport() {
+    const p = curProj(), tots = computeTotals(p);
+    const totalMiss = MODEL_KEYS.reduce((s,mk)=>s+tots[mk].missingEv, 0);
+    const totalStale = MODEL_KEYS.reduce((s,mk)=>s+tots[mk].stale, 0);
+    document.getElementById('step-report').innerHTML =
+      '<div class="card"><div class="row-gap" style="justify-content:space-between;"><h2 style="margin:0;">'+esc(t('report_title'))+'</h2>' +
+      '<div class="row-gap no-print"><button type="button" class="btn btn-secondary btn-sm" id="r-csv">'+esc(t('export_csv'))+'</button>' +
+      '<button type="button" class="btn btn-secondary btn-sm" id="r-json">'+esc(t('export_json'))+'</button>' +
+      '<button type="button" class="btn btn-primary btn-sm" id="r-pdf">'+esc(t('print_pdf'))+'</button></div></div>' +
+      '<p style="font-size:0.86rem;margin:0.45rem 0;"><strong>'+esc(p.projectName||t('empty_txt'))+'</strong> • '+esc(p.projectRef||'—')+' • '+p.criteria.length+' items • '+esc(t('missing_lbl'))+' <strong>'+totalMiss+'</strong></p>' +
+      (totalStale > 0 ? '<div style="background:#FEF5E4;color:#663C00;border:1px solid #EAC27A;padding:0.5rem 0.65rem;border-radius:6px;margin-bottom:0.5rem;font-size:0.82rem;" role="alert">⚠ '+esc(t('stale_warn'))+' ('+totalStale+')</div>' : '') +
+      '<div class="disclaimer">'+esc(t('disclaimer'))+'</div>' +
+      '<div class="table-scroll"><table class="report-table"><thead><tr><th>Model</th><th>OK</th><th>Fail</th><th>Unverified</th><th>'+esc(t('missing_lbl'))+'</th></tr></thead><tbody>' +
+      p.models.map(m => { const b = tots[m.key]; return '<tr><td><strong>'+esc(m.name)+'</strong></td><td>'+b.ok+'</td><td>'+b.fail+'</td><td>'+b.unverified+'</td><td>'+b.missingEv+'</td></tr>'; }).join('') + '</tbody></table></div>' +
+      '<div class="table-scroll" style="margin-top:0.7rem;"><table class="report-table"><thead><tr><th>#</th><th>Requirement</th>'+p.models.map(m=>'<th>'+esc(m.name)+'</th>').join('')+'</tr></thead><tbody>' +
+      p.criteria.map((c,i) => '<tr><td>'+(i+1)+'</td><td>'+esc(c.requirement)+'</td>'+MODEL_KEYS.map(mk => {
+        const cell = c.evaluations[mk], bi = badge(p, c, mk, cell);
+        return '<td><span class="badge '+bi.cls+'">'+esc(bi.txt)+'</span><div>'+esc(cell.value||'')+'</div><div style="font-size:0.72rem;color:#5C6E84;">'+esc(cell.source||'')+'</div>'+(cell.notes?'<div style="font-size:0.72rem;color:#3A4D63;">'+esc(cell.notes)+'</div>':'')+'</td>';
+      }).join('')+'</tr>').join('') + '</tbody></table></div></div>';
+    document.getElementById('r-csv').onclick = exportCsv;
+    document.getElementById('r-json').onclick = exportJson;
+    document.getElementById('r-pdf').onclick = () => { renderCompare(); renderReport(); window.print(); };
+  }
+
+  function renderHelp() {
+    document.getElementById('step-help').innerHTML =
+      '<div class="card"><h2>'+esc(t('help_title'))+'</h2>' +
+      '<ol style="font-size:0.86rem;line-height:1.6;padding-left:1.3rem;">' +
+      '<li><strong>Setup:</strong> '+esc(t('setup_title'))+'</li>' +
+      '<li><strong>TOR Parse:</strong> '+esc(t('parse_hint'))+'</li>' +
+      '<li><strong>Compare & Evidence Drawer:</strong> '+esc(t('compare_title'))+' — '+esc(t('blocked_ok'))+'</li>' +
+      '<li><strong>Report & Export:</strong> PDF / JSON / CSV export ALL rows & models without truncation.</li>' +
+      '<li><strong>Offline / PWA:</strong> Works on HTTPS or localhost with Service Worker cache; falls back cleanly on file:// standalone HTML.</li>' +
+      '</ol>' +
+      '<div class="disclaimer">'+esc(t('disclaimer'))+'</div></div>';
+  }
+
+  function renderActiveStep() {
+    if (activeStep === 'setup') renderSetup();
+    else if (activeStep === 'parse') renderParse();
+    else if (activeStep === 'compare') renderCompare();
+    else if (activeStep === 'report') renderReport();
+    else if (activeStep === 'help') renderHelp();
+  }
+  function renderAll() { renderChrome(); renderSetup(); renderParse(); renderCompare(); renderReport(); renderHelp(); }
+  window.addEventListener('beforeprint', () => { renderCompare(); renderReport(); });
+
+  /* Service Worker registration (HTTPS / localhost only, graceful web fallback) */
+  function registerSW() {
+    const pill = document.getElementById('pwa-status');
+    const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if ('serviceWorker' in navigator && isSecure && !window.__SPECAXIS_STANDALONE__) {
+      navigator.serviceWorker.register('./sw.js').then(() => {
+        pill.textContent = t('pwa_ready');
+      }).catch(() => {
+        pill.textContent = t('pwa_fallback');
+      });
+    } else {
+      pill.textContent = t('pwa_fallback');
+    }
+  }
+
+  document.getElementById('lang-select').onchange = (e) => { lang = e.target.value; try { localStorage.setItem(LANG_KEY, lang); } catch(_e){} renderAll(); };
+  document.getElementById('btn-tier').onclick = () => showPro('');
+  document.querySelectorAll('.font-btn').forEach((btn) => {
+    btn.onclick = () => { fscale = Number(btn.dataset.fscale); try { localStorage.setItem(FONT_KEY, String(fscale)); } catch(_e){} renderChrome(); };
+  });
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
+    btn.onclick = () => { activeStep = btn.dataset.step; renderChrome(); renderActiveStep(); };
+  });
+  document.getElementById('drawer-bg').onclick = (e) => { if (e.target.id==='drawer-bg') document.getElementById('drawer-bg').hidden = true; };
+  document.getElementById('modal-bg').onclick = (e) => { if (e.target.id==='modal-bg') closeModal(); };
+  document.getElementById('hidden-file-input').onchange = (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (f.size > MAX_IMPORT_BYTES) return toast('File > 2 MB', true);
+    const r = new FileReader(); r.onload = () => importJsonText(String(r.result||'')); r.readAsText(f,'utf-8');
+  };
+
+  window.SpecAxisPWA = { importJsonText, validateJsonProject, buildCsv, computeTotals: () => computeTotals(curProj()), getState: () => store };
+
+  load();
+  renderAll();
+  registerSW();
+})();
+
+</script>
+</body>
+</html>
