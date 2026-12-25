@@ -1,6 +1,8 @@
 # SpecAxis · TOR Compare Community
 
 > [!CAUTION]
+> **We apologize for the issue and any inconvenience. ขออภัยสำหรับข้อผิดพลาดและความไม่สะดวกครับ。对此问题造成的不便，我们深表歉意。इस समस्या और असुविधा के लिए हम क्षमा चाहते हैं।** [Known issue and tracking / รายงานปัญหา](https://github.com/sanekramth-sys/specaxis-community/issues/1)
+>
 > **Known issue — Free Beta v2.4 (25 December 2026):** After editing a value, evidence/source, or TOR rule, a previously accepted OK status may remain on comparison/report views even when the new suggestion is FAIL. For example, changing 123 W to 60 W against a 100 W minimum reproduced this issue with synthetic data. **For evaluation with synthetic data only. Do not rely on OK/FAIL or exported reports for customer submissions, procurement, or compliance decisions; recheck official documents independently.** A corrected version is being tested; downloads remain available for testing.
 >
 > **คำเตือนสำคัญ:** หลังแก้ค่า แหล่งหลักฐาน หรือเกณฑ์ TOR สถานะ OK เดิมอาจค้างแม้ผลแนะนำใหม่เป็น FAIL (ทดสอบ 123W→60W เมื่อเกณฑ์ขั้นต่ำ 100W) ให้ใช้ข้อมูลสมมติเพื่อทดลองเท่านั้น ห้ามนำสถานะหรือรายงานไปใช้ตัดสินใจจัดซื้อ ส่งลูกค้า หรือรับรอง TOR โดยไม่ตรวจสอบเอกสารทางการเอง รุ่นแก้ไขกำลังทดสอบ
