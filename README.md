@@ -1,5 +1,16 @@
 # SpecAxis · TOR Compare Community
 
+## Portfolio demo — Orbit Lab V3 Beta (27 December 2026)
+
+[Try Orbit Lab V3 (public beta)](https://specaxis-orbit-lab-v3-test.hospitableperiwinkle16.chatgpt.site) · [User guide / คู่มือ (TH / EN / 中文 / हिन्दी)](docs/Orbit_Lab_V3_User_Guide.md)
+
+Interactive engineering workbench: synthetic TOR comparison, input validation, evidence review and CSV export, plus CCTV bandwidth/storage/PoE estimates. 24/24 source-level functional cases passed; live mobile visual QA remains open. Use synthetic data only; independent manufacturer verification and qualified review are required before actual work.
+
+[Anonymous usability feedback](https://docs.google.com/forms/d/e/1FAIpQLSclzSgcv4sac0lIoQgwZMb4F3C5l-E6Njus9-3kBd3a7n_hVg/viewform) · [Report a bug](https://github.com/sanekramth-sys/specaxis-community/issues)
+
+This separate portfolio demonstration does not replace TOR Compare Free Beta v2.4.2. No private commercial source is included here.
+
+
 ## Current release: v2.4.2 Free Beta — 25 December 2026
 
 [Download v2.4.2 Free Beta](https://drive.google.com/file/d/1SsQHit5kehugrQi2-RpLame6Pxgxx878/view) · [View exact v2.4.2 HTML source](free-beta/SpecAxis_TOR_Compare_v2.4.2_Free_Beta.html)
